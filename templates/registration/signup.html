@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Join Vitrigo{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-aside"><div class="eyebrow"><span class="eyebrow-line"></span> THERE'S ROOM FOR YOU</div><h1>Make a little<br>space for <em>you.</em></h1><p>Start sharing, start connecting. Your next favourite corner of the internet is one small step away.</p><div class="auth-doodle">✳</div></div>
+  <div class="auth-card"><span class="form-kicker">YOUR STORY STARTS HERE</span><h2>Create account</h2><p class="muted">Just the basics. You can fill in the rest later.</p>
+    <form method="post" class="form-stack">{% csrf_token %}
+      {% for field in form %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<div class="field-help">{{ field.help_text|safe }}</div>{% endif %}{{ field.errors }}{% endfor %}
+      <button class="button button-dark button-full" type="submit">Create my account <span>↗</span></button>
+    </form><p class="auth-switch">Already one of us? <a href="{% url 'login' %}">Log in</a></p>
+  </div>
+</section>
+{% endblock %}

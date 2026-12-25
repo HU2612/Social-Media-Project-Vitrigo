@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}A place to be you{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-line"></span> A SOCIAL SPACE, MADE SIMPLE</div>
+    <h1>Good things<br>grow <em>together.</em></h1>
+    <p class="hero-text">A quieter corner of the internet to share what matters, find your people, and keep up with the ideas worth following.</p>
+    <div class="hero-actions"><a class="button button-dark" href="{% url 'signup' %}">Find your people <span>↗</span></a><a class="button button-plain" href="{% url 'login' %}">I have an account <span>→</span></a></div>
+    <div class="hero-note"><span class="note-avatars"><i>H</i><i>A</i><i>M</i></span><span>A fresh start, made for everyone.</span></div>
+  </div>
+  <div class="hero-art" aria-label="Illustration of the Vitrigo community">
+    <div class="sun-disc"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="art-caption"><span class="caption-dot"></span> YOUR CORNER OF THE INTERNET</div>
+    <div class="float-card card-one"><span class="float-icon">✳</span><span>share a thought</span></div>
+    <div class="float-card card-two"><span class="float-icon">↗</span><span>meet your people</span></div>
+    <div class="float-card card-three"><span class="float-icon">♡</span><span>stay in the loop</span></div>
+    <div class="art-center"><span>v</span></div>
+    <div class="art-flower flower-a">✳</div><div class="art-flower flower-b">✳</div><div class="art-flower flower-c">✳</div>
+  </div>
+</section>
+<section class="welcome-strip"><span>01</span><p>Less scrolling past. <strong>More showing up.</strong></p><span class="strip-decoration">✳</span></section>
+{% endblock %}

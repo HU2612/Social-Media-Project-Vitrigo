@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Your feed{% endblock %}
+{% block content %}
+<div class="page-shell feed-layout">
+  <section class="feed-main">
+    <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR LITTLE CORNER</div><h1>Your feed<span class="title-period">.</span></h1><p>The latest from people you care about.</p></div></div>
+    <div class="composer-prompt"><a class="avatar" href="{% url 'profile' user.username %}">{{ user.username|first|upper }}</a><a class="composer-link" href="{% url 'create_post' %}">What’s on your mind, {{ user.username }}?</a><a class="composer-plus" href="{% url 'create_post' %}" aria-label="Create a post">＋</a></div>
+    {% for post in posts %}{% include "social/post_card.html" %}{% empty %}
+      <div class="empty-state"><span class="empty-mark">✳</span><h2>Your feed starts here.</h2><p>Follow someone in Discover or share your first thought.</p><a class="button button-dark" href="{% url 'explore' %}">Find your people <span>↗</span></a></div>
+    {% endfor %}
+    {% include "social/pagination.html" %}
+  </section>
+  <aside class="feed-sidebar">
+    <div class="sidebar-card profile-mini"><span class="sidebar-label">YOUR PROFILE</span><a class="mini-profile-link" href="{% url 'profile' user.username %}"><span class="avatar avatar-large">{{ user.username|first|upper }}</span><span><strong>{{ user.username }}</strong><small>See your profile <span>↗</span></small></span></a><a class="sidebar-action" href="{% url 'edit_profile' %}">Edit your profile <span>→</span></a></div>
+    <div class="sidebar-card"><div class="sidebar-title"><span class="sidebar-label">PEOPLE TO KNOW</span><a href="{% url 'explore' %}">See all ↗</a></div>
+      {% for person in suggestions %}<div class="suggestion"><a class="avatar avatar-small" href="{% url 'profile' person.username %}">{{ person.username|first|upper }}</a><span class="suggestion-name"><a href="{% url 'profile' person.username %}">{{ person.username }}</a><small>{{ person.post_count }} posts</small></span><a class="follow-mini" href="{% url 'profile' person.username %}">View</a></div>{% empty %}<p class="muted small-copy">You’re following everyone here. Explore to discover more.</p>{% endfor %}
+    </div>
+    <p class="sidebar-foot">A little more human,<br>a little less noise. <span>✳</span></p>
+  </aside>
+</div>
+{% endblock %}

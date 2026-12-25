@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Edit profile{% endblock %}
+{% block content %}
+<div class="page-shell narrow-shell"><div class="eyebrow"><span class="eyebrow-line"></span> MAKE IT YOURS</div><h1 class="form-page-title">Edit your profile<span class="title-period">.</span></h1><p class="muted">A little introduction helps people get to know you.</p>
+  <div class="auth-card edit-card"><form method="post" class="form-stack">{% csrf_token %}<label for="{{ form.bio.id_for_label }}">Bio</label>{{ form.bio }}{{ form.bio.errors }}<div class="form-actions"><a class="button button-plain" href="{% url 'profile' user.username %}">Cancel</a><button class="button button-dark" type="submit">Save changes <span>↗</span></button></div></form></div>
+</div>
+{% endblock %}

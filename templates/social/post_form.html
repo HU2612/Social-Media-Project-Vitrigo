@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<div class="page-shell narrow-shell"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR VOICE, YOUR SPACE</div><h1 class="form-page-title">{{ heading }}<span class="title-period">.</span></h1><p class="muted">The small things are worth sharing, too.</p>
+  <div class="auth-card edit-card"><form method="post" enctype="multipart/form-data" class="form-stack">{% csrf_token %}<label for="{{ form.body.id_for_label }}">What’s on your mind?</label>{{ form.body }}{{ form.body.errors }}<div class="emoji-control-row">{% include "social/emoji_picker.html" with picker_id="post-emoji-picker" %}</div><label for="{{ form.image.id_for_label }}">Add an image (optional, up to 5 MB)</label>{{ form.image }}{{ form.image.errors }}{% if form.instance.image %}<p class="muted">Current image: {{ form.instance.image.name }}</p>{% endif %}{{ form.non_field_errors }}<div class="form-actions"><a class="button button-plain" href="{% url 'feed' %}">Cancel</a><button class="button button-dark" type="submit">{% if form.instance.pk %}Save changes{% else %}Share post{% endif %} <span>↗</span></button></div></form></div>
+</div>
+{% endblock %}

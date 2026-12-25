@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Discover people{% endblock %}
+{% block content %}
+<div class="page-shell explore-shell">
+  <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> NEW PERSPECTIVES AWAIT</div><h1>Find your people<span class="title-period">.</span></h1><p>Good conversations start with a hello.</p></div></div>
+  <form class="search-form" method="get"><span>⌕</span><label class="sr-only" for="people-search">Search people</label><input id="people-search" type="search" name="q" value="{{ query }}" placeholder="Search by name or bio..."><button type="submit">Search <span>↗</span></button></form>
+  <div class="people-grid">{% for person in users %}<article class="person-card"><div class="person-card-top"><span class="avatar avatar-large">{{ person.username|first|upper }}</span><span class="person-spark">✳</span></div><a class="person-name" href="{% url 'profile' person.username %}">{{ person.username }}</a><p class="person-bio">{{ person.profile.bio|default:"Here for the good conversations." }}</p><div class="person-stats"><span>{{ person.post_count }} posts</span><span>{{ person.follower_count }} followers</span></div><div class="person-actions"><a class="button button-outline button-small" href="{% url 'profile' person.username %}">View profile</a><form method="post" action="{% url 'toggle_follow' person.username %}">{% csrf_token %}<button class="button {% if person.is_following %}button-soft{% else %}button-dark{% endif %} button-small" type="submit">{% if person.is_following %}Following{% else %}＋ Follow{% endif %}</button></form></div></article>{% empty %}<div class="empty-state"><span class="empty-mark">⌕</span><h2>No people found.</h2><p>Try a different search, or check back later.</p></div>{% endfor %}</div>
+  {% include "social/pagination.html" %}
+</div>
+{% endblock %}

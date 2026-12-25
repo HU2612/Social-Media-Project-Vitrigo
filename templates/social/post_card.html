@@ -1,0 +1,12 @@
+<article class="post-card">
+  <div class="post-header"><a class="avatar" href="{% url 'profile' post.author.username %}">{{ post.author.username|first|upper }}</a><div class="post-byline"><a class="post-author" href="{% url 'profile' post.author.username %}">{{ post.author.username }}</a><time datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:"M j · g:i A" }}</time></div>
+    {% if post.author_id == user.id %}<details class="post-menu"><summary aria-label="Post options">•••</summary><div class="menu-items"><a href="{% url 'post_analytics' post.pk %}">Post analytics</a><a href="{% url 'edit_post' post.pk %}">Edit post</a><form method="post" action="{% url 'delete_post' post.pk %}">{% csrf_token %}<button type="submit">Delete post</button></form></div></details>{% endif %}
+  </div>
+  <p class="post-body">{{ post.body|linebreaksbr }}</p>
+  {% if post.image %}<img class="post-image" src="{{ post.image.url }}" alt="Image shared by {{ post.author.username }}" loading="lazy">{% endif %}
+  <div class="post-actions"><form method="post" action="{% url 'toggle_like' post.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="action-button {% if post.liked_by_user %}is-liked{% endif %}" type="submit"><span>{% if post.liked_by_user %}♥{% else %}♡{% endif %}</span> {{ post.like_count }} <span class="action-word">like{% if post.like_count != 1 %}s{% endif %}</span></button></form><a class="action-button" href="#comments-{{ post.pk }}"><span>◷</span> {{ post.comment_count }} <span class="action-word">comment{% if post.comment_count != 1 %}s{% endif %}</span></a></div>
+  <div class="comments" id="comments-{{ post.pk }}">
+    {% for comment in post.comments.all %}<div class="comment"><a class="comment-avatar" href="{% url 'profile' comment.author.username %}">{{ comment.author.username|first|upper }}</a><p><a href="{% url 'profile' comment.author.username %}">{{ comment.author.username }}</a> {{ comment.body }}<time>{{ comment.created_at|date:"M j · g:i A" }}</time></p></div>{% endfor %}
+    <form class="comment-form" method="post" action="{% url 'add_comment' post.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><label class="sr-only" for="comment-{{ post.pk }}">Write a comment</label><input id="comment-{{ post.pk }}" name="body" maxlength="500" required placeholder="Write a comment..."><button type="submit" aria-label="Send comment">↗</button></form>
+  </div>
+</article>

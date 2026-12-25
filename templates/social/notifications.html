@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<div class="page-shell narrow-shell social-page">
+  <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PEOPLE, CHECKING IN</div>
+  <h1 class="form-page-title">Notifications<span class="title-period">.</span></h1>
+  <p class="muted">See who’s started following along.</p>
+  <section class="notification-list">
+    {% for notification in notifications %}
+      <article class="notification-row">
+        <a class="avatar" href="{% url 'profile' notification.actor.username %}">{{ notification.actor.username|first|upper }}</a>
+        <div class="notification-copy">
+          <a href="{% url 'profile' notification.actor.username %}"><strong>{{ notification.actor.username }}</strong></a>
+          <span>started following you</span>
+          <time datetime="{{ notification.created_at|date:'c' }}">{{ notification.created_at|date:"M j · g:i A" }}</time>
+        </div>
+        {% if notification.is_following %}
+          <span class="following-label">Following</span>
+        {% else %}
+          <form method="post" action="{% url 'toggle_follow' notification.actor.username %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'notifications' %}"><button class="button button-dark button-small" type="submit">Follow back <span>↗</span></button></form>
+        {% endif %}
+      </article>
+    {% empty %}
+      <div class="empty-state"><span class="empty-mark">♡</span><h2>It’s quiet for now.</h2><p>When someone follows you, you’ll see them here.</p><a class="button button-dark" href="{% url 'explore' %}">Discover people <span>↗</span></a></div>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

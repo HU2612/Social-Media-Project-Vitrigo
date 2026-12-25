@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{% if post %}Post analytics{% else %}Analytics{% endif %}{% endblock %}
+{% block content %}
+<div class="page-shell analytics-shell">
+  <div class="page-heading analytics-heading">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERFORMANCE</div>
+      <h1>{% if post %}Post analytics{% else %}Analytics{% endif %}<span class="title-period">.</span></h1>
+      <p>{% if post %}Results for your post{% else %}A closer look at how your posts are doing{% endif %} · {{ start_date|date:"M j" }} – {{ end_date|date:"M j, Y" }}</p>
+    </div>
+    {% if post %}<a class="button button-outline" href="{% url 'analytics' %}?days={{ days }}">All analytics <span>↗</span></a>{% endif %}
+  </div>
+  <nav class="analytics-periods" aria-label="Analytics date range">
+    <a href="?days=30" class="{% if days == 30 %}active{% endif %}">30 days</a>
+    <a href="?days=60" class="{% if days == 60 %}active{% endif %}">60 days</a>
+    <a href="?days=90" class="{% if days == 90 %}active{% endif %}">90 days</a>
+  </nav>
+  <section class="analytics-chart-grid" aria-label="Daily post analytics">
+    {% for metric in metrics %}
+      <article class="analytics-chart-card">
+        <div class="analytics-chart-heading"><span>{{ metric.label }}</span><strong>{{ metric.total }}</strong></div>
+        <div class="analytics-chart" style="--chart-days:{{ days }}" role="img" aria-label="{{ metric.total }} {{ metric.label|lower }} in the past {{ days }} days">
+          {% for point in metric.points %}
+            <div class="analytics-bar-column" title="{{ point.date|date:'M j' }}: {{ point.value }} {{ metric.label|lower }}">
+              <div class="analytics-bar-track"><span class="analytics-bar analytics-bar-{{ metric.color }}" style="height:{{ point.height }}%"></span></div>
+              {% if point.show_label %}<small>{{ point.date|date:"M j" }}</small>{% else %}<small aria-hidden="true"></small>{% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+  {% if not post and not metrics.0.total and not metrics.1.total and not metrics.2.total and not metrics.3.total %}
+    <p class="analytics-note">No activity in this period yet. Views and engagement will appear here as people discover your posts.</p>
+  {% endif %}
+</div>
+{% endblock %}
